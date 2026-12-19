@@ -62,3 +62,11 @@ export function deleteCalciatore(id) {
 export function getSquadre() {
   return request('/squadre')
 }
+
+export function getPartite() {
+  return request('/partite')
+}
+
+export function simulaGiornata() {
+  return request('/partite/simula-giornata', { method: 'POST' })
+}

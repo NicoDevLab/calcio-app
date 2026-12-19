@@ -1,13 +1,14 @@
 {
   "name": "calcio-app",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test src/lib/format.test.js"
   },
   "dependencies": {
     "react": "^19.0.0",

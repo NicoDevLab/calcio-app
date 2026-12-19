@@ -33,3 +33,16 @@ npm run lint    # controllo del codice con ESLint
 - `src/components/Dashboard.jsx` — lista, ricerca, filtri e riepilogo rosa
 - `src/components/CalciatoreCard.jsx` — scheda del singolo calciatore
 - `src/components/CalciatoreForm.jsx` — form di creazione/modifica
+
+## Il gioco
+
+Menu a sezioni come un videogioco manageriale: **Home** (stato della stagione
+e pulsante "Gioca giornata"), **Classifica** (calcolata dai risultati),
+**Partite** (calendario andata/ritorno, 14 giornate, simulazione con
+marcatori), **Squadre** (rose e valori), **Giocatori** (ricerca, filtri,
+creazione/modifica) e **Come si gioca** (guida). Su cellulare il menu diventa
+una barra in basso, su computer una sidebar.
+
+Struttura: `src/hooks/useCalcioData.js` gestisce dati e azioni,
+`src/lib/format.js` le funzioni pure (con test `npm test`), i componenti in
+`src/components/` sono presentazionali e ricevono props e callback.

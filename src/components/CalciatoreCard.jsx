@@ -1,21 +1,4 @@
-const euro = new Intl.NumberFormat('it-IT', {
-  style: 'currency',
-  currency: 'EUR',
-  maximumFractionDigits: 0,
-})
-
-const ABILITA_PRINCIPALI = [
-  ['velocita', 'Velocità'],
-  ['tiro', 'Tiro'],
-  ['passaggio', 'Passaggio'],
-  ['dribbling', 'Dribbling'],
-  ['resistenza', 'Resistenza'],
-  ['forza', 'Forza'],
-]
-
-function formatEuro(value) {
-  return value == null ? '—' : euro.format(value)
-}
+import { ABILITA_PRINCIPALI, formatEuro, overall } from '../lib/format.js'
 
 export default function CalciatoreCard({ calciatore, onEdit, onDelete }) {
   const eta = calciatore.annoNascita
@@ -24,9 +7,7 @@ export default function CalciatoreCard({ calciatore, onEdit, onDelete }) {
   const abilita = ABILITA_PRINCIPALI
     .map(([key, label]) => ({ label, value: calciatore.abilita?.[key] }))
     .filter(({ value }) => value != null)
-  const overall = abilita.length
-    ? Math.round(abilita.reduce((sum, a) => sum + a.value, 0) / abilita.length)
-    : null
+  const overallValue = overall(calciatore)
 
   return (
     <article className="card">
@@ -42,9 +23,9 @@ export default function CalciatoreCard({ calciatore, onEdit, onDelete }) {
             {eta != null ? ` · ${eta} anni` : ''}
           </p>
         </div>
-        {overall != null && (
+        {overallValue != null && (
           <div className="overall" title="Media delle abilità principali">
-            {overall}
+            {overallValue}
           </div>
         )}
       </header>

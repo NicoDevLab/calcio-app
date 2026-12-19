@@ -1,3 +1,5 @@
+import Stemma from './Stemma.jsx'
+
 export default function Classifica({ squadre, onSelectSquadra }) {
   if (squadre.length === 0) {
     return <p className="state">Nessuna squadra in classifica.</p>
@@ -27,9 +29,9 @@ export default function Classifica({ squadre, onSelectSquadra }) {
               onClick={() => onSelectSquadra(squadra.id)}
               title={`Vedi la rosa di ${squadra.nome}`}
             >
-              <td>{squadra.posizione}</td>
+              <td>{['🥇', '🥈', '🥉'][squadra.posizione - 1] ?? squadra.posizione}</td>
               <td className="squadra">
-                <strong>{squadra.nome}</strong>
+                <Stemma squadra={squadra} /> <strong>{squadra.nome}</strong>
                 {squadra.citta ? <span> · {squadra.citta}</span> : null}
               </td>
               <td className="punti">{squadra.punti}</td>
