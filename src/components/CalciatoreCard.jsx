@@ -5,7 +5,7 @@ const euro = new Intl.NumberFormat('it-IT', {
 })
 
 const ABILITA_PRINCIPALI = [
-  ['velocita', 'Velocita'],
+  ['velocita', 'Velocità'],
   ['tiro', 'Tiro'],
   ['passaggio', 'Passaggio'],
   ['dribbling', 'Dribbling'],
@@ -42,7 +42,7 @@ export default function CalciatoreCard({ calciatore, onEdit, onDelete }) {
           </p>
         </div>
         {overall != null && (
-          <div className="overall" title="Media delle abilita principali">
+          <div className="overall" title="Media delle abilità principali">
             {overall}
           </div>
         )}

@@ -11,7 +11,7 @@ const RUOLI = [
 ]
 
 const ABILITA = [
-  ['velocita', 'Velocita'],
+  ['velocita', 'Velocità'],
   ['tiro', 'Tiro'],
   ['passaggio', 'Passaggio'],
   ['dribbling', 'Dribbling'],
@@ -126,7 +126,7 @@ export default function CalciatoreForm({ calciatore, saving, error, onSave, onCa
           />
         </label>
         <label>
-          Nazionalita
+          Nazionalità
           <input
             value={form.nazionalita}
             onChange={(e) => setField('nazionalita', e.target.value)}
@@ -190,7 +190,7 @@ export default function CalciatoreForm({ calciatore, saving, error, onSave, onCa
       </div>
 
       <fieldset>
-        <legend>Abilita principali (0-100)</legend>
+        <legend>Abilità principali (0-100)</legend>
         <div className="form-grid">
           {ABILITA.map(([key, label]) => (
             <label key={key}>
