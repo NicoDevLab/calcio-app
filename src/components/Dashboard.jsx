@@ -3,10 +3,12 @@ import {
   createCalciatore,
   deleteCalciatore,
   getCalciatori,
+  getSquadre,
   updateCalciatore,
 } from '../api/calciatori.js'
 import CalciatoreCard from './CalciatoreCard.jsx'
 import CalciatoreForm from './CalciatoreForm.jsx'
+import Classifica from './Classifica.jsx'
 
 const euro = new Intl.NumberFormat('it-IT', {
   style: 'currency',
@@ -16,6 +18,9 @@ const euro = new Intl.NumberFormat('it-IT', {
 
 export default function Dashboard() {
   const [calciatori, setCalciatori] = useState([])
+  const [squadre, setSquadre] = useState([])
+  const [tab, setTab] = useState('classifica')
+  const [squadraId, setSquadraId] = useState('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [search, setSearch] = useState('')
@@ -30,7 +35,12 @@ export default function Dashboard() {
     setLoading(true)
     setError(null)
     try {
-      setCalciatori(await getCalciatori())
+      const [calciatoriData, squadreData] = await Promise.all([
+        getCalciatori(),
+        getSquadre(),
+      ])
+      setCalciatori(calciatoriData)
+      setSquadre(squadreData)
     } catch (err) {
       setError(err.message)
     } finally {
@@ -53,7 +63,8 @@ export default function Dashboard() {
       const matchesSearch =
         !term || `${c.nome} ${c.cognome}`.toLowerCase().includes(term)
       const matchesRuolo = !ruolo || c.ruolo === ruolo
-      return matchesSearch && matchesRuolo
+      const matchesSquadra = !squadraId || c.squadraId === Number(squadraId)
+      return matchesSearch && matchesRuolo && matchesSquadra
     })
     const by = {
       nome: (a, b) => `${a.cognome} ${a.nome}`.localeCompare(`${b.cognome} ${b.nome}`),
@@ -61,11 +72,14 @@ export default function Dashboard() {
       goal: (a, b) => (b.goal ?? 0) - (a.goal ?? 0),
     }
     return [...filtered].sort(by[sort] ?? by.nome)
-  }, [calciatori, search, ruolo, sort])
+  }, [calciatori, search, ruolo, sort, squadraId])
 
-  const valoreRosa = calciatori.reduce((sum, c) => sum + (c.valoreMercato ?? 0), 0)
-  const goalTotali = calciatori.reduce((sum, c) => sum + (c.goal ?? 0), 0)
-  const infortunati = calciatori.filter((c) => c.infortunato).length
+  const rosaSelezionata = squadraId
+    ? calciatori.filter((c) => c.squadraId === Number(squadraId))
+    : calciatori
+  const valoreRosa = rosaSelezionata.reduce((sum, c) => sum + (c.valoreMercato ?? 0), 0)
+  const goalTotali = rosaSelezionata.reduce((sum, c) => sum + (c.goal ?? 0), 0)
+  const infortunati = rosaSelezionata.filter((c) => c.infortunato).length
 
   async function handleSave(data) {
     setSaving(true)
@@ -102,6 +116,7 @@ export default function Dashboard() {
     return (
       <CalciatoreForm
         calciatore={editing === 'new' ? null : editing}
+        squadre={squadre}
         saving={saving}
         error={formError}
         onSave={handleSave}
@@ -112,8 +127,47 @@ export default function Dashboard() {
 
   return (
     <section>
+      <div className="tabs" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'classifica'}
+          className={tab === 'classifica' ? 'tab tab-active' : 'tab'}
+          onClick={() => setTab('classifica')}
+        >
+          🏆 Classifica
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'rosa'}
+          className={tab === 'rosa' ? 'tab tab-active' : 'tab'}
+          onClick={() => setTab('rosa')}
+        >
+          ⚽ Giocatori
+        </button>
+      </div>
+
+      {loading && <p className="state">Caricamento…</p>}
+
+      {!loading && error && (
+        <div className="alert alert-error">
+          <p>{error}</p>
+          <button type="button" onClick={load}>Riprova</button>
+        </div>
+      )}
+
+      {!loading && !error && tab === 'classifica' && (
+        <Classifica
+          squadre={squadre}
+          onSelectSquadra={(id) => { setSquadraId(String(id)); setTab('rosa') }}
+        />
+      )}
+
+      {tab === 'rosa' && (
+        <>
       <div className="summary">
-        <div><strong>{calciatori.length}</strong><span>Calciatori</span></div>
+        <div><strong>{rosaSelezionata.length}</strong><span>Calciatori</span></div>
         <div><strong>{euro.format(valoreRosa)}</strong><span>Valore rosa</span></div>
         <div><strong>{goalTotali}</strong><span>Goal totali</span></div>
         <div><strong>{infortunati}</strong><span>Infortunati</span></div>
@@ -126,6 +180,12 @@ export default function Dashboard() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
+        <select value={squadraId} onChange={(e) => setSquadraId(e.target.value)}>
+          <option value="">Tutte le squadre</option>
+          {squadre.map((s) => (
+            <option key={s.id} value={s.id}>{s.nome}</option>
+          ))}
+        </select>
         <select value={ruolo} onChange={(e) => setRuolo(e.target.value)}>
           <option value="">Tutti i ruoli</option>
           {ruoli.map((r) => (
@@ -146,15 +206,6 @@ export default function Dashboard() {
         </button>
       </div>
 
-      {loading && <p className="state">Caricamento calciatori…</p>}
-
-      {!loading && error && (
-        <div className="alert alert-error">
-          <p>{error}</p>
-          <button type="button" onClick={load}>Riprova</button>
-        </div>
-      )}
-
       {!loading && !error && visible.length === 0 && (
         <p className="state">
           {calciatori.length === 0
@@ -173,6 +224,8 @@ export default function Dashboard() {
           />
         ))}
       </div>
+        </>
+      )}
     </section>
   )
 }

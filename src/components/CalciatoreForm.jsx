@@ -25,6 +25,7 @@ function toFormState(calciatore) {
     nome: base.nome ?? '',
     cognome: base.cognome ?? '',
     ruolo: base.ruolo ?? 'Attaccante',
+    squadraId: base.squadraId ?? '',
     annoNascita: base.annoNascita ?? '',
     nazionalita: base.nazionalita ?? '',
     stipendio: base.stipendio ?? '',
@@ -45,7 +46,7 @@ function numberOrNull(value) {
   return value === '' || value == null ? null : Number(value)
 }
 
-export default function CalciatoreForm({ calciatore, saving, error, onSave, onCancel }) {
+export default function CalciatoreForm({ calciatore, squadre = [], saving, error, onSave, onCancel }) {
   const [form, setForm] = useState(() => toFormState(calciatore))
 
   function setField(field, value) {
@@ -68,6 +69,7 @@ export default function CalciatoreForm({ calciatore, saving, error, onSave, onCa
       nome: form.nome.trim(),
       cognome: form.cognome.trim(),
       ruolo: form.ruolo,
+      squadraId: form.squadraId === '' ? null : Number(form.squadraId),
       annoNascita: numberOrNull(form.annoNascita),
       nazionalita: form.nazionalita.trim() || null,
       stipendio: numberOrNull(form.stipendio),
@@ -113,6 +115,15 @@ export default function CalciatoreForm({ calciatore, saving, error, onSave, onCa
             {!RUOLI.includes(form.ruolo) && (
               <option value={form.ruolo}>{form.ruolo}</option>
             )}
+          </select>
+        </label>
+        <label>
+          Squadra
+          <select value={form.squadraId} onChange={(e) => setField('squadraId', e.target.value)}>
+            <option value="">Senza squadra</option>
+            {squadre.map((squadra) => (
+              <option key={squadra.id} value={squadra.id}>{squadra.nome}</option>
+            ))}
           </select>
         </label>
         <label>

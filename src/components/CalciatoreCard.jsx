@@ -36,6 +36,7 @@ export default function CalciatoreCard({ calciatore, onEdit, onDelete }) {
             {calciatore.nome} {calciatore.cognome}
           </h3>
           <p className="card-subtitle">
+            {calciatore.squadraNome ? `${calciatore.squadraNome} · ` : ''}
             {calciatore.ruolo}
             {calciatore.nazionalita ? ` · ${calciatore.nazionalita}` : ''}
             {eta != null ? ` · ${eta} anni` : ''}

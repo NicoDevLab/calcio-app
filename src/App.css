@@ -286,3 +286,99 @@ button:disabled {
   justify-content: flex-end;
   gap: 0.75rem;
 }
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.tab {
+  flex: 1;
+  padding: 0.8rem;
+  border-radius: 12px;
+  border: 1px solid #24402c;
+  background: #16281b;
+  color: #cfe3d4;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.tab-active {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #fff;
+  font-weight: 700;
+}
+
+.classifica-wrap {
+  overflow-x: auto;
+  background: #16281b;
+  border: 1px solid #24402c;
+  border-radius: 14px;
+  padding: 0.5rem;
+}
+
+.classifica {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.classifica th,
+.classifica td {
+  padding: 0.65rem 0.45rem;
+  text-align: center;
+  border-bottom: 1px solid #24402c;
+}
+
+.classifica th {
+  color: #9db8a6;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.classifica .squadra {
+  text-align: left;
+}
+
+.classifica .squadra span {
+  color: #9db8a6;
+  font-size: 0.85rem;
+}
+
+.classifica .punti {
+  font-weight: 800;
+  color: #5eead4;
+  font-size: 1.05rem;
+}
+
+.classifica tbody tr {
+  cursor: pointer;
+}
+
+.classifica tbody tr:hover {
+  background: #1c3524;
+}
+
+.classifica tbody tr:first-child {
+  background: #1d3a24;
+}
+
+@media (max-width: 560px) {
+  .classifica {
+    font-size: 0.82rem;
+  }
+  .classifica th,
+  .classifica td {
+    padding: 0.55rem 0.22rem;
+  }
+  .classifica .squadra span {
+    display: none;
+  }
+  .classifica th:last-child,
+  .classifica td:last-child {
+    display: none;
+  }
+}

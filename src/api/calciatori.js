@@ -57,3 +57,8 @@ export function updateCalciatore(id, calciatore) {
 export function deleteCalciatore(id) {
   return request(`/calciatori/${id}`, { method: 'DELETE' })
 }
+
+// Squadre gia in ordine di classifica dal backend.
+export function getSquadre() {
+  return request('/squadre')
+}
