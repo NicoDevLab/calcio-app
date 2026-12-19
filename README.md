@@ -1,12 +1,35 @@
-# React + Vite
+# calcio-app
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend dell'app calcio: React + Vite. Mostra la rosa dei calciatori e
+permette di cercare, aggiungere, modificare ed eliminare calciatori usando
+le API del backend [calcio-app-be](https://github.com/NicoDevLab/calcio-app-be).
 
-Currently, two official plugins are available:
+## Avvio
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Prima avvia il backend (porta 8080), poi:
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Apri http://localhost:5173. In sviluppo le chiamate a `/api/...` vengono
+inoltrate dal proxy di Vite a `http://localhost:8080`, quindi non serve
+configurare CORS.
+
+Se il backend gira altrove, imposta `VITE_API_URL` (vedi `.env.example`).
+
+## Comandi
+
+```bash
+npm run dev     # sviluppo
+npm run build   # build di produzione in dist/
+npm run lint    # controllo del codice con ESLint
+```
+
+## Struttura
+
+- `src/api/calciatori.js` — chiamate HTTP al backend
+- `src/components/Dashboard.jsx` — lista, ricerca, filtri e riepilogo rosa
+- `src/components/CalciatoreCard.jsx` — scheda del singolo calciatore
+- `src/components/CalciatoreForm.jsx` — form di creazione/modifica
