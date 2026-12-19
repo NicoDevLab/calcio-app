@@ -1,48 +1,42 @@
-# calcio-app
+# Calcio App
 
-Frontend dell'app calcio: React + Vite. Mostra la rosa dei calciatori e
-permette di cercare, aggiungere, modificare ed eliminare calciatori usando
-le API del backend [calcio-app-be](https://github.com/NicoDevLab/calcio-app-be).
+Gioco manageriale di calcio realizzato con React e Vite. Include classifica,
+calendario di 14 giornate, simulazione delle partite, squadre e gestione dei
+giocatori.
 
-## Avvio
-
-Prima avvia il backend (porta 8080), poi:
+## Avvio in locale
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Apri http://localhost:5173. In sviluppo le chiamate a `/api/...` vengono
-inoltrate dal proxy di Vite a `http://localhost:8080`, quindi non serve
-configurare CORS.
+Non serve avviare un backend. Il gioco salva rose, partite e progressi nel
+browser tramite `localStorage`: i dati restano su quel browser e non si
+sincronizzano con altri dispositivi. Se cancelli i dati del sito, il campionato
+riparte dai dati iniziali.
 
-Se il backend gira altrove, imposta `VITE_API_URL` (vedi `.env.example`).
+## Pubblicazione gratuita
+
+Il workflow GitHub Actions in `.github/workflows/deploy.yml` pubblica il sito
+su GitHub Pages a ogni push sul branch `main`. Abilita **Settings → Pages →
+Build and deployment → Source: GitHub Actions** nel repository. Dopo il primo
+deploy, il sito sarà disponibile a:
+
+`https://nicodevlab.github.io/calcio-app/`
 
 ## Comandi
 
 ```bash
-npm run dev     # sviluppo
-npm run build   # build di produzione in dist/
-npm run lint    # controllo del codice con ESLint
+npm run dev
+npm run lint
+npm test
+npm run build
 ```
 
 ## Struttura
 
-- `src/api/calciatori.js` — chiamate HTTP al backend
-- `src/components/Dashboard.jsx` — lista, ricerca, filtri e riepilogo rosa
-- `src/components/CalciatoreCard.jsx` — scheda del singolo calciatore
-- `src/components/CalciatoreForm.jsx` — form di creazione/modifica
-
-## Il gioco
-
-Menu a sezioni come un videogioco manageriale: **Home** (stato della stagione
-e pulsante "Gioca giornata"), **Classifica** (calcolata dai risultati),
-**Partite** (calendario andata/ritorno, 14 giornate, simulazione con
-marcatori), **Squadre** (rose e valori), **Giocatori** (ricerca, filtri,
-creazione/modifica) e **Come si gioca** (guida). Su cellulare il menu diventa
-una barra in basso, su computer una sidebar.
-
-Struttura: `src/hooks/useCalcioData.js` gestisce dati e azioni,
-`src/lib/format.js` le funzioni pure (con test `npm test`), i componenti in
-`src/components/` sono presentazionali e ricevono props e callback.
+- `src/api/calciatori.js` — dati iniziali, salvataggio locale e simulazione partite
+- `src/hooks/useCalcioData.js` — caricamento e azioni del gioco
+- `src/lib/format.js` — funzioni di formattazione e calcolo, con test
+- `src/components/` — schermate e componenti dell’interfaccia

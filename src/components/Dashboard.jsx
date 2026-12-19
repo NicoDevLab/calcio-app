@@ -61,6 +61,9 @@ export default function Dashboard() {
     <div className="shell">
       <Menu sezione={sezione} onCambia={vaiA} />
       <main className="content">
+        <p className="local-data-note">
+          I progressi vengono salvati in questo browser e non si sincronizzano con altri dispositivi.
+        </p>
         {avviso && (
           <div className="alert alert-ok" role="status">
             <p>{avviso}</p>
